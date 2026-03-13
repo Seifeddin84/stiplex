@@ -1,23 +1,156 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.hero {
+  background-color: var(--stiplex-hero-bg);
+  color: var(--stiplex-hero-fg);
+  padding: 5rem 2rem 4rem;
+  border-bottom: 3px solid var(--stiplex-accent);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroInner {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-.buttons {
+.overline {
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  opacity: 0.75;
+  max-width: 580px;
+  font-weight: 300;
+}
+
+.divider {
+  width: 48px;
+  height: 2px;
+  background-color: var(--stiplex-accent);
+  margin: 2rem 0;
+}
+
+.cta {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary {
+  background-color: var(--stiplex-accent);
+  color: #fff !important;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  border: 1px solid var(--stiplex-accent);
+  transition: opacity 0.2s;
+}
+
+.ctaPrimary:hover { opacity: 0.85; }
+
+.ctaSecondary, .ctaTertiary {
+  background-color: transparent;
+  color: var(--stiplex-hero-fg) !important;
+  padding: 0.6rem 1.4rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none !important;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: border-color 0.2s;
+}
+
+.ctaSecondary:hover, .ctaTertiary:hover {
+  border-color: rgba(255,255,255,0.6);
+}
+
+/* Main */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0;
+  border: 1px solid var(--stiplex-border);
+}
+
+.card {
+  display: block;
+  padding: 2.5rem;
+  border-right: 1px solid var(--stiplex-border);
+  text-decoration: none !important;
+  color: inherit !important;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.card:last-child { border-right: none; }
+
+.card:hover {
+  background-color: color-mix(in srgb, var(--stiplex-accent) 4%, transparent);
+}
+
+.cardLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stiplex-accent);
+  font-family: var(--ifm-font-family-base);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.cardTitle {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.cardDesc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--stiplex-muted);
+  margin-bottom: 1.5rem;
+}
+
+.cardArrow {
+  font-size: 1.2rem;
+  color: var(--stiplex-accent);
+}
+
+/* About strip */
+.about {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--stiplex-border);
+  max-width: 680px;
+}
+
+.about p {
+  font-size: 0.95rem;
+  color: var(--stiplex-muted);
+  line-height: 1.8;
+  font-style: italic;
 }

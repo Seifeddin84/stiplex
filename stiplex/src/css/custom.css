@@ -1,30 +1,132 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap');
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #1a1a1a;
+  --ifm-color-primary-dark: #111;
+  --ifm-color-primary-darker: #0a0a0a;
+  --ifm-color-primary-darkest: #000;
+  --ifm-color-primary-light: #333;
+  --ifm-color-primary-lighter: #444;
+  --ifm-color-primary-lightest: #666;
+
+  --ifm-font-family-base: 'Source Serif 4', Georgia, serif;
+  --ifm-heading-font-family: 'Playfair Display', Georgia, serif;
+  --ifm-font-size-base: 18px;
+  --ifm-line-height-base: 1.8;
+
+  --stiplex-accent: #8b0000;
+  --stiplex-border: #d4c9b8;
+  --stiplex-bg: #faf8f4;
+  --stiplex-muted: #767676;
+  --stiplex-hero-bg: #1a1a1a;
+  --stiplex-hero-fg: #faf8f4;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #d4c9b8;
+  --ifm-background-color: #141414;
+  --ifm-navbar-background-color: #141414;
+  --stiplex-accent: #c0392b;
+  --stiplex-border: #333;
+  --stiplex-bg: #141414;
+  --stiplex-muted: #999;
+  --stiplex-hero-bg: #0a0a0a;
+  --stiplex-hero-fg: #f0ece4;
+}
+
+/* Text alignement */
+.markdown {
+  text-align: justify;
+}
+
+/* Navbar */
+.navbar {
+  border-bottom: 1px solid var(--stiplex-border);
+  box-shadow: none;
+  font-family: var(--ifm-heading-font-family);
+  letter-spacing: 0.02em;
+}
+
+.navbar__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Global body */
+body {
+  background-color: var(--stiplex-bg);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--ifm-heading-font-family);
+}
+
+/* Hide prev nav when it incorrectly points across sections */
+.pagination-nav__link--prev[href*="/docs/concepts"] {
+  display: none;
+}
+
+/* Hide index pages from sidebar */
+.menu__link:not(.menu__link--sublist)[href$="/docs/concepts"],
+.menu__link:not(.menu__link--sublist)[href$="/docs/concepts/"],
+.menu__link:not(.menu__link--sublist)[href$="/docs/people"],
+.menu__link:not(.menu__link--sublist)[href$="/docs/people/"] {
+  display: none;
+}
+
+/* Bold and italic styling */
+strong {
+  color: #1a5276;
+  font-weight: 700;
+}
+
+[data-theme='dark'] strong {
+  color: #5dade2;
+}
+
+em {
+  color: #06a228;
+  font-style: italic;
+  font-weight: 600;
+}
+
+[data-theme='dark'] em {
+  color: #58d68d;
+}
+
+/* Blockquote as colored box */
+blockquote {
+  background-color: color-mix(in srgb, var(--stiplex-accent) 8%, transparent);
+  border-left: 4px solid var(--stiplex-accent);
+  border-radius: 0 4px 4px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  color: inherit;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* Lettrine: Drop cap for first paragraph of each entry */
+.markdown > p:first-of-type::first-letter {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.08em;
+  margin-top: 0.05em;
+  color: var(--stiplex-accent);
+}
+
+/* Active TOC entry */
+.table-of-contents__link--active {
+  color: var(--stiplex-accent) !important;
+  font-weight: 600;
+}
+
+.table-of-contents__link:hover {
+  color: var(--stiplex-accent) !important;
 }

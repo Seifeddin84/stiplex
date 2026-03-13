@@ -1,0 +1,84 @@
+.container {
+  max-width: 860px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.tag {
+  background: none;
+  border: 1px solid var(--stiplex-border);
+  color: var(--stiplex-muted);
+  padding: 0.3rem 0.8rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tag:hover {
+  border-color: var(--stiplex-accent);
+  color: var(--stiplex-accent);
+}
+
+.tagActive {
+  background-color: var(--stiplex-accent);
+  border-color: var(--stiplex-accent);
+  color: #fff !important;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--stiplex-border);
+  align-items: start;
+}
+
+.letter {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--stiplex-accent);
+  padding-top: 0.1rem;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.entry {
+  padding: 0.35rem 0;
+  border-bottom: 1px dotted var(--stiplex-border);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entryLink {
+  font-weight: 600;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.entryLink:hover {
+  color: var(--stiplex-accent) !important;
+}
+
+.entryDesc {
+  color: var(--stiplex-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
